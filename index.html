@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0A0F0C" />
+<title>Lotus Academy · 莲花学习中心</title>
+<style>
+  /* =========================================================
+     设计变量 —— 莲花视觉系统
+     ========================================================= */
+  :root {
+    --lotus-bg: #0A0F0C;          /* 主背景：近黑带绿 */
+    --lotus-bg-2: #111814;        /* 次背景 */
+    --lotus-card: #161E1A;        /* 卡片背景 */
+    --lotus-card-hi: #1E2823;     /* 卡片高亮 */
+    --lotus-line: #232E28;        /* 分隔线 */
+    --lotus-green: #1A3D2E;       /* 深绿 */
+    --lotus-green-2: #2D5A3F;     /* 莲花绿 */
+    --lotus-yellow: #FFD600;      /* 莲花黄 */
+    --lotus-yellow-2: #FFE74C;    /* 黄高亮 */
+    --text-primary: #F5F5F5;
+    --text-secondary: #B8BFBC;
+    --text-muted: #6B7570;
+    --danger: #FF5252;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  /* =========================================================
+     全局重置
+     ========================================================= */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--lotus-bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
+                 "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+  input { font: inherit; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* =========================================================
+     手机壳（在桌面显示居中手机框，在手机全屏显示）
+     ========================================================= */
+  .phone-frame {
+    width: 100vw;
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--lotus-bg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  }
+  @media (min-width: 480px) {
+    body { padding: 24px 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .phone-frame {
+      max-width: 390px;
+      height: 844px;
+      min-height: 844px;
+      border-radius: 36px;
+      border: 8px solid #1A1A1A;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+  }
+
+  /* 屏幕通用 */
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+  @media (min-width: 480px) {
+    .screen.active { min-height: 828px; height: 828px; }
+  }
+
+  /* =========================================================
+     登录页
+     ========================================================= */
+  #screen-login {
+    background: linear-gradient(160deg, #0A0F0C 0%, #14241B 50%, #0A0F0C 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #screen-login::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 214, 0, 0.08), transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(45, 90, 63, 0.3), transparent 60%);
+    pointer-events: none;
+  }
+  .login-inner {
+    position: relative;
+    padding: 60px 32px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .login-brand {
+    margin-top: 40px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .login-logo {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--lotus-yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; color: #0A0F0C;
+    letter-spacing: -1px;
+    box-shadow: 0 4px 20px rgba(255, 214, 0, 0.3);
+  }
+  .login-title {
+    margin-top: 60px;
+  }
+  .login-title h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .login-title .yellow { color: var(--lotus-yellow); }
+  .login-title p {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .login-form {
+    margin-top: auto;
+    padding-bottom: 24px;
+  }
+  .login-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--lotus-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--text-primary);
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-input:focus { border-color: var(--lotus-yellow); }
+  .login-input::placeholder { color: var(--text-muted); }
+  .login-btn {
+    width: 100%;
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    transition: transform 0.1s;
+  }
+  .login-btn:active { transform: scale(0.98); }
+  .login-hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 16px;
+  }
+  .login-hint span { color: var(--lotus-yellow); }
+
+  /* =========================================================
+     App 容器 & 顶部 Header
+     ========================================================= */
+  #screen-app { background: var(--lotus-bg); padding-bottom: 72px; }
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 15, 12, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--lotus-line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .app-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .app-header .back-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .app-header .right-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* 主内容区 */
+  .app-content { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* =========================================================
+     底部 Tab 导航
+     ========================================================= */
+  .tab-bar {
+    position: fixed;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 420px;
+    background: rgba(10, 15, 12, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--lotus-line);
+    display: flex;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+  @media (min-width: 480px) {
+    .tab-bar { max-width: 374px; bottom: 8px; border-radius: 0 0 28px 28px; }
+  }
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 4px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .tab-item .tab-icon {
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tab-item .tab-icon svg { width: 22px; height: 22px; }
+  .tab-item .tab-label {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .tab-item.active { color: var(--lotus-yellow); }
+  .tab-item.active svg { stroke: var(--lotus-yellow); }
+
+  /* =========================================================
+     通用组件
+     ========================================================= */
+  .section { padding: 16px 20px; }
+  .section-title {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-title h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .section-title .more {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 2px;
+  }
+
+  .pill-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pill-tabs::-webkit-scrollbar { display: none; }
+  .pill-tab {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--lotus-card);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .pill-tab.active {
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    font-weight: 700;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .badge.required { background: rgba(255, 82, 82, 0.15); color: var(--danger); }
+  .badge.position { background: rgba(255, 214, 0, 0.15); color: var(--lotus-yellow); }
+  .badge.elective { background: rgba(45, 90, 63, 0.4); color: #8FBF9F; }
+  .badge.important { background: rgba(255, 82, 82, 0.15); color: var(--danger); }
+  .badge.normal { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+  .badge.urgent { background: var(--danger); color: white; }
+
+  .progress-bar {
+    width: 100%; height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: var(--lotus-yellow);
+    border-radius: 2px;
+  }
+
+  /* 课程卡片 */
+  .course-card {
+    background: var(--lotus-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--lotus-line);
+    transition: transform 0.1s;
+  }
+  .course-card:active { transform: scale(0.98); }
+  .course-cover {
+    height: 140px;
+    position: relative;
+    display: flex; align-items: flex-end;
+    padding: 14px;
+    color: white;
+    overflow: hidden;
+  }
+  .course-cover::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7));
+  }
+  .course-cover > * { position: relative; z-index: 1; }
+  .course-cover-1 { background: linear-gradient(135deg, #1A3D2E, #0A0F0C); }
+  .course-cover-2 { background: linear-gradient(135deg, #2D5A3F, #1A3D2E); }
+  .course-cover-3 { background: linear-gradient(135deg, #FFD600 0%, #FF9800 70%, #1A3D2E); }
+  .course-cover-4 { background: linear-gradient(135deg, #4A4A4A, #1A1A1A); }
+  .course-cover-5 { background: linear-gradient(135deg, #1E3A8A, #0A0F0C); }
+  .course-cover-6 { background: linear-gradient(135deg, #7C2D12, #1A0F0F); }
+  .course-cover .car-shape {
+    position: absolute;
+    bottom: 8px; right: 12px;
+    font-size: 60px;
+    opacity: 0.25;
+    z-index: 0;
+  }
+  .course-cover-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+  }
+  .course-info {
+    padding: 12px 14px;
+  }
+  .course-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .course-meta {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .course-meta span { display: flex; align-items: center; gap: 3px; }
+
+  /* 列表项（公告、素材、考试等） */
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--lotus-line);
+    transition: background 0.2s;
+  }
+  .list-item:active { background: rgba(255,255,255,0.03); }
+  .list-item .item-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--lotus-card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .list-item .item-content { flex: 1; min-width: 0; }
+  .list-item .item-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .list-item .item-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .list-item .item-arrow { color: var(--text-muted); font-size: 16px; }
+
+  .unread-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lotus-yellow);
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* 空状态 */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .icon { font-size: 48px; opacity: 0.4; margin-bottom: 12px; }
+
+  /* =========================================================
+     学习中心 —— 公告 Banner 轮播
+     ========================================================= */
+  .ann-carousel {
+    margin: 16px 20px 4px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    background: var(--lotus-card);
+  }
+  .ann-carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ann-carousel-track::-webkit-scrollbar { display: none; }
+  .ann-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 5 / 2;
+    padding: 16px 18px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    cursor: pointer;
+  }
+  .ann-slide::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+  .ann-slide::after {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(255,214,0,0.18), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ann-slide > * { position: relative; z-index: 1; }
+  .ann-slide .ann-slide-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ann-slide .ann-slide-tag {
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .ann-slide .ann-slide-tag.urgent { background: rgba(255, 82, 82, 0.85); }
+  .ann-slide .ann-slide-tag.important { background: rgba(255, 214, 0, 0.92); color: #0A0F0C; }
+  .ann-slide .ann-slide-date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.3px;
+  }
+  .ann-slide .ann-slide-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .ann-slide .ann-slide-summary {
+    font-size: 12px;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.5;
+    margin-top: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ann-slide-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ann-slide-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--lotus-yellow);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* 轮播指示点 */
+  .ann-dots {
+    position: absolute;
+    bottom: 10px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 5px;
+    z-index: 2;
+  }
+  .ann-dots .dot {
+    width: 5px; height: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.45);
+    transition: all 0.3s;
+  }
+  .ann-dots .dot.active {
+    width: 18px;
+    background: var(--lotus-yellow);
+  }
+
+  /* 公告轮播下方的"全部公告" 入口 */
+  .ann-all-link {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 8px 20px 0;
+    padding: 10px 14px;
+    background: var(--lotus-card);
+    border: 1px solid var(--lotus-line);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .ann-all-link .right {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .ann-all-link .new-tag {
+    display: inline-block;
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+
+  /* 用户欢迎区 */
+  .welcome-strip {
+    padding: 18px 20px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .welcome-strip .greet h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .welcome-strip .greet p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .welcome-strip .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* 学习数据卡片 */
+  .study-stats {
+    margin: 16px 20px 0;
+    background: var(--lotus-card);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid var(--lotus-line);
+  }
+  .study-stat { text-align: center; flex: 1; }
+  .study-stat .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--lotus-yellow);
+    letter-spacing: -0.5px;
+  }
+  .study-stat .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .study-stat + .study-stat {
+    border-left: 1px solid var(--lotus-line);
+  }
+
+  /* =========================================================
+     课程详情页
+     ========================================================= */
+  .course-hero {
+    height: 220px;
+    position: relative;
+    display: flex; align-items: flex-end;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .course-hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, var(--lotus-bg) 100%);
+  }
+  .course-hero-content { position: relative; z-index: 1; }
+  .course-hero h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .course-hero .meta {
+    display: flex; gap: 12px;
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+  }
+
+  .course-detail-body {
+    padding: 0 20px;
+  }
+  .course-desc {
+    background: var(--lotus-card);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    border: 1px solid var(--lotus-line);
+  }
+  .chapter-list { margin-bottom: 20px; }
+  .chapter-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px;
+    background: var(--lotus-card);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    border: 1px solid var(--lotus-line);
+  }
+  .chapter-item:active { background: var(--lotus-card-hi); }
+  .chapter-idx {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 214, 0, 0.15);
+    color: var(--lotus-yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .chapter-item.completed .chapter-idx {
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+  }
+  .chapter-info { flex: 1; min-width: 0; }
+  .chapter-info .title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .chapter-info .meta {
+    color: var(--text-muted);
+    font-size: 11px;
+    display: flex; gap: 8px;
+  }
+  .chapter-play {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--lotus-yellow);
+  }
+
+  /* =========================================================
+     视频播放页
+     ========================================================= */
+  .video-player {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    position: relative;
+  }
+  .video-player video { width: 100%; height: 100%; object-fit: cover; }
+  .video-info { padding: 16px 20px; }
+  .video-info h1 {
+    font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.4;
+  }
+  .video-info .meta {
+    color: var(--text-muted); font-size: 12px;
+    display: flex; gap: 12px; margin-bottom: 14px;
+  }
+  .video-actions {
+    display: flex;
+    gap: 10px;
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--lotus-line);
+  }
+  .video-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--lotus-card);
+    color: var(--text-secondary);
+    font-size: 12px;
+    border: 1px solid var(--lotus-line);
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .video-actions button.primary {
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    border-color: var(--lotus-yellow);
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     公告
+     ========================================================= */
+  .article-content {
+    padding: 20px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+  .article-content h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .article-content .article-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--lotus-line);
+    display: flex; gap: 12px;
+  }
+  .article-content p { margin-bottom: 12px; font-size: 14px; }
+  .article-content strong { color: var(--text-primary); font-weight: 600; }
+  .article-content ul { margin: 8px 0 12px 24px; }
+  .article-content li { margin-bottom: 4px; font-size: 14px; }
+
+  /* =========================================================
+     素材中心
+     ========================================================= */
+  .search-bar {
+    margin: 16px 20px;
+    background: var(--lotus-card);
+    border: 1px solid var(--lotus-line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-muted);
+  }
+  .search-bar input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+  .search-bar input::placeholder { color: var(--text-muted); }
+
+  .file-icon {
+    background: var(--lotus-card-hi);
+    color: var(--lotus-yellow);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .file-icon.pdf { color: #FF5252; }
+  .file-icon.ppt { color: #FF9800; }
+  .file-icon.doc { color: #4FC3F7; }
+  .file-icon.xls { color: #4CAF50; }
+
+  /* =========================================================
+     考试中心
+     ========================================================= */
+  .exam-card {
+    margin: 0 20px 12px;
+    background: var(--lotus-card);
+    border: 1px solid var(--lotus-line);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .exam-card .head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .exam-card .title {
+    font-size: 15px; font-weight: 600;
+    flex: 1;
+    line-height: 1.35;
+  }
+  .exam-card .info {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .exam-card .info span { display: flex; align-items: center; gap: 4px; }
+  .exam-card .actions {
+    display: flex; gap: 8px;
+  }
+  .exam-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .exam-btn.secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--text-primary);
+  }
+
+  .score-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .score-badge.pass { background: rgba(76, 175, 80, 0.15); color: var(--success); }
+  .score-badge.fail { background: rgba(255, 82, 82, 0.15); color: var(--danger); }
+
+  /* 答题页 */
+  .exam-taking { padding: 0; }
+  .exam-timer-bar {
+    background: var(--lotus-card);
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--lotus-line);
+  }
+  .exam-timer-bar .timer {
+    color: var(--lotus-yellow);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .exam-timer-bar .progress {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  .question-area { padding: 20px; }
+  .q-type {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: rgba(255, 214, 0, 0.15);
+    color: var(--lotus-yellow);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-option {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--lotus-card);
+    border: 1px solid var(--lotus-line);
+    border-radius: 10px;
+    padding: 14px;
+    transition: all 0.15s;
+  }
+  .q-option:active { background: var(--lotus-card-hi); }
+  .q-option.selected {
+    border-color: var(--lotus-yellow);
+    background: rgba(255, 214, 0, 0.05);
+  }
+  .q-option .marker {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--lotus-line);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .q-option.selected .marker {
+    border-color: var(--lotus-yellow);
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+  }
+  .q-option .text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-top: 2px;
+  }
+  .q-nav {
+    padding: 16px 20px;
+    display: flex; gap: 10px;
+    border-top: 1px solid var(--lotus-line);
+    position: sticky;
+    bottom: 0;
+    background: var(--lotus-bg);
+  }
+  .q-nav button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--lotus-card);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--lotus-line);
+  }
+  .q-nav button.primary {
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    border-color: var(--lotus-yellow);
+  }
+  .q-nav button:disabled { opacity: 0.4; }
+
+  /* 成绩页 */
+  .result-hero {
+    padding: 40px 20px 30px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--lotus-green-2), transparent);
+  }
+  .result-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background:
+      conic-gradient(var(--lotus-yellow) 0% var(--score-pct, 85%), rgba(255,255,255,0.1) var(--score-pct, 85%) 100%);
+    position: relative;
+  }
+  .result-circle::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background: var(--lotus-bg);
+    border-radius: 50%;
+  }
+  .result-circle .score {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--lotus-yellow);
+    z-index: 1;
+    line-height: 1;
+  }
+  .result-circle .label {
+    z-index: 1;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .result-status {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .result-status.pass { color: var(--success); }
+  .result-status.fail { color: var(--danger); }
+  .result-detail {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  /* =========================================================
+     "我的" 页面
+     ========================================================= */
+  .profile-header {
+    padding: 24px 20px;
+    background: linear-gradient(135deg, var(--lotus-green-2) 0%, var(--lotus-bg) 100%);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .profile-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--lotus-yellow);
+    color: #0A0F0C;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .profile-info h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .profile-info p { color: var(--text-secondary); font-size: 13px; }
+  .profile-info .empid { color: var(--text-muted); font-size: 11px; margin-top: 4px; }
+
+  .menu-group {
+    margin: 16px 20px;
+    background: var(--lotus-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--lotus-line);
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--lotus-line);
+  }
+  .menu-item:last-child { border-bottom: 0; }
+  .menu-item:active { background: var(--lotus-card-hi); }
+  .menu-item .m-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 214, 0, 0.1);
+    color: var(--lotus-yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .menu-item .m-label { flex: 1; font-size: 14px; }
+  .menu-item .m-value { color: var(--text-muted); font-size: 12px; margin-right: 4px; }
+  .menu-item .m-arrow { color: var(--text-muted); font-size: 16px; }
+
+  /* 证书页 */
+  .cert-card {
+    margin: 12px 20px;
+    border-radius: var(--radius);
+    padding: 20px;
+    background: linear-gradient(135deg, #1A3D2E, #0A0F0C 90%);
+    border: 1px solid var(--lotus-green-2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-card::after {
+    content: 'LOTUS';
+    position: absolute;
+    right: -10px; bottom: -10px;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(255, 214, 0, 0.06);
+    letter-spacing: 2px;
+  }
+  .cert-card .cert-label {
+    color: var(--lotus-yellow);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .cert-card .cert-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .cert-card .cert-meta {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  .cert-card .cert-meta span { display: block; margin-top: 2px; }
+
+  /* =========================================================
+     页面切换动画
+     ========================================================= */
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* 滚动条样式 */
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="phone-frame">
+
+  <!-- ============== 登录页 ============== -->
+  <div id="screen-login" class="screen active">
+    <div class="login-inner">
+      <div class="login-brand">
+        <div class="login-logo">L</div>
+        <div>
+          <div style="font-size:13px;color:var(--text-secondary);letter-spacing:1.5px;">LOTUS ACADEMY</div>
+          <div style="font-size:11px;color:var(--text-muted);">For The Learners</div>
+        </div>
+      </div>
+
+      <div class="login-title">
+        <h1>欢迎回来,<br/><span class="yellow">Lotus 学习中心</span></h1>
+        <p>76 年赛车基因 · 持续进化的学习平台</p>
+      </div>
+
+      <form class="login-form" onsubmit="doLogin(event)">
+        <input class="login-input" placeholder="工号 / 邮箱" value="LT2024088" />
+        <input class="login-input" type="password" placeholder="密码" value="••••••" />
+        <button type="submit" class="login-btn">登 录</button>
+        <div class="login-hint"><span>提示</span> · 当前为原型演示，任意账号密码均可登录</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== 主 App ============== -->
+  <div id="screen-app" class="screen">
+    <header class="app-header" id="app-header">
+      <button class="back-btn" id="back-btn" style="visibility:hidden;" onclick="goBack()">‹</button>
+      <h2 id="page-title">学习中心</h2>
+      <div class="right-icon" id="right-icon" style="visibility:hidden;">⚙</div>
+    </header>
+
+    <main class="app-content" id="app-content">
+      <!-- 各页面在这里动态注入 -->
+    </main>
+
+    <nav class="tab-bar">
+      <button class="tab-item active" data-tab="learn" onclick="switchTab('learn')">
+        <span class="tab-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        </span>
+        <span class="tab-label">学习中心</span>
+      </button>
+      <button class="tab-item" data-tab="material" onclick="switchTab('material')">
+        <span class="tab-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+        </span>
+        <span class="tab-label">素材中心</span>
+      </button>
+      <button class="tab-item" data-tab="exam" onclick="switchTab('exam')">
+        <span class="tab-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+        </span>
+        <span class="tab-label">考试中心</span>
+      </button>
+      <button class="tab-item" data-tab="me" onclick="switchTab('me')">
+        <span class="tab-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        </span>
+        <span class="tab-label">我的</span>
+      </button>
+    </nav>
+  </div>
+
+</div>
+
+<script>
+/* =============================================================
+   数据模型 —— 假数据（莲花车企场景，销售顾问视角）
+   ============================================================= */
+const USER = {
+  name: '张明',
+  position: '销售顾问',
+  empId: 'LT2024088',
+  store: '北京旗舰店 · 国贸',
+  joinDate: '2024-08-15',
+  stats: { studyHours: 24, coursesDone: 8, examsPassed: 5, certs: 3 }
+};
+
+const ANNOUNCEMENTS = [
+  {
+    id: 'a1',
+    title: '2026 北京车展莲花展台筹备通知',
+    date: '2026-05-15',
+    type: 'urgent',
+    unread: true,
+    summary: '5 月 28 日 - 6 月 6 日北京车展，各门店销售顾问需完成展前培训…',
+    content: `<p>各位同仁：</p>
+<p>2026 北京国际汽车展览会将于 <strong>5 月 28 日至 6 月 6 日</strong> 在中国国际展览中心（顺义新馆）举行。莲花展台位于 <strong>E1 馆 E001 号</strong>，展出车型包括 Emira、Eletre、Emeya 全系。</p>
+<p><strong>各门店销售顾问需完成以下事项：</strong></p>
+<ul>
+<li>5 月 22 日前完成《车展展台接待标准》线上课程学习</li>
+<li>5 月 24 日参加全国线上展前培训会（2:00 PM）</li>
+<li>5 月 25 日 - 27 日轮班赴京参与现场培训</li>
+</ul>
+<p>具体排班请联系区域销售经理。如有疑问请回复邮件至 events@lotuscars.cn。</p>
+<p>北京时间是赛车线的延伸 —— 让我们一起把它跑漂亮。</p>
+<p style="text-align:right;color:var(--text-muted);">— 市场部 · 2026.05.15</p>`
+  },
+  {
+    id: 'a2',
+    title: 'Q2 全国销售冠军表彰名单公布',
+    date: '2026-05-10',
+    type: 'important',
+    unread: true,
+    summary: '恭喜上海港汇店周晨获得 Q2 销售冠军，本期奖励包括…',
+    content: `<p>恭喜以下同事获得 2026 年 Q2 销售荣誉：</p>
+<ul>
+<li><strong>销售冠军</strong>：上海港汇店 · 周晨（季度交付 14 台）</li>
+<li><strong>客户满意度第一</strong>：深圳益田店 · 林志远（NPS 98）</li>
+<li><strong>最佳新人</strong>：成都太古里店 · 苏婉清</li>
+</ul>
+<p>奖励将于本月 25 日前发放到位。本期我们还为冠军准备了一次 <strong>Hethel 总部赛道日</strong> 名额，详情请联系 HR。</p>
+<p style="text-align:right;color:var(--text-muted);">— 销售运营部 · 2026.05.10</p>`
+  },
+  {
+    id: 'a3',
+    title: 'Eletre R+ 新配置正式上市',
+    date: '2026-05-06',
+    type: 'normal',
+    unread: false,
+    summary: 'Eletre R+ 新增 Carbon Pack 选装，售价调整为…',
+    content: `<p>Eletre R+ 自 5 月 6 日起新增 <strong>Carbon Pack 碳纤维选装包</strong>，覆盖前唇、侧裙、后扩散器、后视镜外壳，售价人民币 <strong>4.8 万元</strong>。</p>
+<p>同期开放选装的还有 <strong>22 寸锻造轮毂</strong> 与 <strong>KEF 30 扬声器顶级音响</strong>。</p>
+<p>新配置已同步至素材中心，请查阅最新报价单与配置单。</p>`
+  },
+  {
+    id: 'a4',
+    title: '年度合规培训截止日期提醒',
+    date: '2026-05-01',
+    type: 'normal',
+    unread: false,
+    summary: '请于 5 月 31 日前完成年度合规培训与考试…',
+    content: `<p>2026 年度合规培训与考试将于 <strong>5 月 31 日 24:00</strong> 截止，未完成者将影响年度考评。</p>
+<p>请进入"学习中心"完成《信息安全基础》《商业行为准则》《反不正当竞争》三门必修课，并通过对应考试。</p>`
+  }
+];
+
+const COURSES_REQUIRED = [
+  { id:'c1', title:'Lotus 品牌历史与赛车基因', cover:1, duration:'48 分钟', chapters:5, progress:100, students:312, intro:'从 1948 年 Colin Chapman 创立莲花到 2026 年的电动化转型，理解品牌赛车 DNA 与文化基因，是每一位莲花人的必修第一课。' },
+  { id:'c2', title:'新员工入职合规培训', cover:4, duration:'35 分钟', chapters:4, progress:100, students:298, intro:'公司组织架构、行为准则、汇报关系与入职流程全解。' },
+  { id:'c3', title:'信息安全基础', cover:5, duration:'25 分钟', chapters:3, progress:60, students:285, intro:'客户信息保护、数据分级、密码安全、社工攻击识别。' }
+];
+
+const COURSES_POSITION = [
+  { id:'c4', title:'Emira 产品知识全解', cover:3, duration:'1 小时 12 分钟', chapters:8, progress:75, students:96, intro:'Lotus 最后一款燃油超跑 Emira 的设计哲学、机械结构、配置与卖点。包括 3.5L V6 机械增压与 2.0T AMG 双动力版本对比。' },
+  { id:'c5', title:'Eletre 电动 SUV 卖点解析', cover:2, duration:'52 分钟', chapters:6, progress:40, students:104, intro:'纯电超级 SUV Eletre 的三大版本（Eletre / Eletre S / Eletre R）差异、800V 高压平台、空气悬挂、Lidar 智驾系统。' },
+  { id:'c6', title:'Emeya 四门轿跑详解', cover:6, duration:'45 分钟', chapters:5, progress:0, students:88, intro:'Emeya 作为四门 GT 轿跑的定位与核心卖点，与保时捷 Taycan、奥迪 e-tron GT 的竞品对比。' },
+  { id:'c7', title:'高端客户沟通话术', cover:4, duration:'1 小时', chapters:6, progress:20, students:142, intro:'面向 100 万 + 客户的沟通技巧、需求挖掘 SPIN 法、异议处理与成交话术。' },
+  { id:'c8', title:'试驾流程标准 SOP', cover:1, duration:'30 分钟', chapters:4, progress:0, students:78, intro:'从客户预约到试驾结束的全流程标准动作，包括车辆准备、路线规划、讲解节奏与签字流程。' }
+];
+
+const COURSES_ELECTIVE = [
+  { id:'c9', title:'商务礼仪精修', cover:4, duration:'40 分钟', chapters:5, progress:0, students:520, intro:'高端品牌门店应有的接待礼仪、着装规范、商务用餐与送礼边界。' },
+  { id:'c10', title:'时间管理与高效工作', cover:5, duration:'35 分钟', chapters:4, progress:0, students:412, intro:'GTD、四象限法、番茄工作法在销售工作中的实践。' }
+];
+
+// 章节模板（演示用，全部课程共用结构）
+const CHAPTER_TEMPLATES = {
+  c1: [
+    { idx:1, title:'1948：Colin Chapman 与莲花的诞生', type:'video', duration:'8:42', completed:true },
+    { idx:2, title:'F1 黄金时代：7 次车队冠军', type:'video', duration:'11:30', completed:true },
+    { idx:3, title:'Lotus 设计哲学：Simplify, Then Add Lightness', type:'article', duration:'6 分钟阅读', completed:true },
+    { idx:4, title:'2017 后：吉利投资与品牌新章', type:'video', duration:'9:15', completed:true },
+    { idx:5, title:'章节测验：莲花品牌历史', type:'quiz', duration:'5 题', completed:true }
+  ],
+  c4: [
+    { idx:1, title:'Emira：最后一款燃油 Lotus', type:'video', duration:'10:20', completed:true },
+    { idx:2, title:'外观设计与空气动力学', type:'video', duration:'8:45', completed:true },
+    { idx:3, title:'V6 SC 与 AMG 2.0T 动力对比', type:'document', duration:'PDF · 4.2 MB', completed:true },
+    { idx:4, title:'底盘调校与驾驶模式', type:'video', duration:'12:10', completed:true },
+    { idx:5, title:'内饰与配置选项', type:'document', duration:'PDF · 6.8 MB', completed:true },
+    { idx:6, title:'竞品对比：保时捷 718 Cayman', type:'article', duration:'8 分钟阅读', completed:true },
+    { idx:7, title:'销售话术：5 个核心卖点', type:'video', duration:'9:30', completed:false },
+    { idx:8, title:'章节考核', type:'quiz', duration:'10 题', completed:false }
+  ]
+};
+
+const MATERIAL_CATS = [
+  { id:'all', label:'全部' },
+  { id:'product', label:'产品手册' },
+  { id:'price', label:'价格配置' },
+  { id:'brand', label:'品牌资料' },
+  { id:'sop', label:'门店 SOP' },
+  { id:'sales', label:'销售工具' }
+];
+
+const MATERIALS = [
+  { id:'m1', cat:'product', type:'pdf', title:'Emira 产品手册 2026 版', size:'12.4 MB', date:'2026-04-20', downloads: 1240 },
+  { id:'m2', cat:'product', type:'pdf', title:'Eletre R+ 完整技术参数表', size:'8.7 MB', date:'2026-05-06', downloads: 982 },
+  { id:'m3', cat:'product', type:'pdf', title:'Emeya 产品白皮书', size:'15.2 MB', date:'2026-03-12', downloads: 760 },
+  { id:'m4', cat:'price', type:'xls', title:'2026 全系车型价格表（5 月版）', size:'320 KB', date:'2026-05-01', downloads: 2103 },
+  { id:'m5', cat:'price', type:'xls', title:'选装配置对照表', size:'180 KB', date:'2026-04-28', downloads: 1450 },
+  { id:'m6', cat:'brand', type:'ppt', title:'Lotus 76 年品牌故事 PPT', size:'48.5 MB', date:'2026-02-10', downloads: 890 },
+  { id:'m7', cat:'brand', type:'pdf', title:'品牌视觉规范手册 v3.2', size:'22.1 MB', date:'2026-01-15', downloads: 412 },
+  { id:'m8', cat:'sop', type:'doc', title:'展厅接待标准 SOP', size:'1.8 MB', date:'2026-03-25', downloads: 1102 },
+  { id:'m9', cat:'sop', type:'doc', title:'试驾流程标准化文档', size:'2.4 MB', date:'2026-03-20', downloads: 856 },
+  { id:'m10', cat:'sales', type:'ppt', title:'高端客户提案模板', size:'18.9 MB', date:'2026-04-10', downloads: 1320 },
+  { id:'m11', cat:'sales', type:'pdf', title:'竞品对比手册：保时捷 / 玛莎拉蒂', size:'9.6 MB', date:'2026-04-02', downloads: 1580 }
+];
+
+const EXAMS_PENDING = [
+  { id:'e1', title:'2026 年度合规考试', questions:30, duration:45, deadline:'2026-05-31', type:'限时考试' },
+  { id:'e2', title:'Emira 产品知识认证', questions:25, duration:30, deadline:'2026-06-15', type:'认证考试' },
+  { id:'e3', title:'销售顾问 Q2 季度考核', questions:50, duration:60, deadline:'2026-06-30', type:'考核' }
+];
+
+const EXAMS_COMPLETED = [
+  { id:'e4', title:'信息安全基础考核', score:88, pass:true, date:'2026-04-18', hasCert:true },
+  { id:'e5', title:'Lotus 品牌历史考试', score:95, pass:true, date:'2026-03-22', hasCert:true },
+  { id:'e6', title:'入职合规考试', score:92, pass:true, date:'2026-02-10', hasCert:true },
+  { id:'e7', title:'Eletre 产品认证（首次）', score:62, pass:false, date:'2026-04-05', hasCert:false }
+];
+
+const QUESTION_BANK_CATS = [
+  { id:'qb1', label:'品牌历史', total:48, done:32 },
+  { id:'qb2', label:'Emira 知识', total:65, done:18 },
+  { id:'qb3', label:'Eletre 知识', total:72, done:5 },
+  { id:'qb4', label:'Emeya 知识', total:58, done:0 },
+  { id:'qb5', label:'销售技巧', total:90, done:42 },
+  { id:'qb6', label:'合规与法务', total:35, done:35 }
+];
+
+// 演示用考试题
+const SAMPLE_QUESTIONS = [
+  {
+    type:'单选题',
+    text:'Lotus 创始人 Colin Chapman 提出的著名设计理念是？',
+    options:[
+      'Power is everything（动力至上）',
+      'Simplify, then add lightness（化繁为简，再轻一些）',
+      'Luxury first（豪华优先）',
+      'Speed over comfort（速度胜过舒适）'
+    ],
+    answer: 1
+  },
+  {
+    type:'单选题',
+    text:'Lotus Emira 提供哪两种动力总成？',
+    options:[
+      'V8 自然吸气 + V6 涡轮增压',
+      'V6 机械增压 + 直列 4 缸涡轮增压',
+      '纯电动 + 插电混动',
+      'V12 自然吸气 + V8 双涡轮'
+    ],
+    answer: 1
+  },
+  {
+    type:'多选题',
+    text:'Lotus Eletre 平台具备以下哪些特性？（多选）',
+    options:[
+      '800V 高压电气架构',
+      '空气悬挂系统',
+      '激光雷达智能驾驶',
+      '混合动力总成'
+    ],
+    answer: [0,1,2]
+  },
+  {
+    type:'判断题',
+    text:'Lotus 是英国跑车品牌，总部位于英国 Hethel 工厂。',
+    options:['正确', '错误'],
+    answer: 0
+  },
+  {
+    type:'单选题',
+    text:'与 Lotus Emeya 同级别的主要竞品是？',
+    options:[
+      '保时捷 911',
+      '保时捷 Taycan / 奥迪 e-tron GT',
+      '玛莎拉蒂 MC20',
+      '宝马 i7'
+    ],
+    answer: 1
+  }
+];
+
+/* =============================================================
+   状态 + 路由
+   ============================================================= */
+const STATE = {
+  currentTab: 'learn',
+  stack: [{ view: 'learn-home', title: '学习中心', tab: 'learn' }],
+  examAnswers: {},
+  examQ: 0,
+  examStartTime: 0,
+  examTimer: null,
+  carouselTimer: null
+};
+
+function $(sel) { return document.querySelector(sel); }
+function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+/* -------- 登录 -------- */
+function doLogin(e) {
+  e.preventDefault();
+  $('#screen-login').classList.remove('active');
+  $('#screen-app').classList.add('active');
+  render();
+}
+
+/* -------- Tab 切换 -------- */
+function switchTab(tab) {
+  STATE.currentTab = tab;
+  const homeViews = { learn:'learn-home', material:'material-home', exam:'exam-home', me:'me-home' };
+  const titles = { learn:'学习中心', material:'素材中心', exam:'考试中心', me:'我的' };
+  STATE.stack = [{ view: homeViews[tab], title: titles[tab], tab }];
+  document.querySelectorAll('.tab-item').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  render();
+}
+
+/* -------- 导航 -------- */
+function push(view, title, data) {
+  STATE.stack.push({ view, title, data, tab: STATE.currentTab });
+  render();
+}
+function goBack() {
+  if (STATE.stack.length > 1) {
+    STATE.stack.pop();
+    if (STATE.examTimer && !STATE.stack.find(s => s.view === 'exam-taking')) {
+      clearInterval(STATE.examTimer);
+      STATE.examTimer = null;
+    }
+    render();
+  }
+}
+
+/* -------- 渲染入口 -------- */
+function render() {
+  // 切换页面前先清掉旧的轮播定时器
+  if (STATE.carouselTimer) {
+    clearInterval(STATE.carouselTimer);
+    STATE.carouselTimer = null;
+  }
+  const top = STATE.stack[STATE.stack.length - 1];
+  const isHome = STATE.stack.length === 1;
+  $('#back-btn').style.visibility = isHome ? 'hidden' : 'visible';
+  $('#page-title').textContent = top.title;
+  $('#right-icon').style.visibility = (top.view === 'me-home') ? 'visible' : 'hidden';
+
+  // 同步底部 tab 高亮（当从子页返回时也要正确）
+  document.querySelectorAll('.tab-item').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === top.tab);
+  });
+
+  const content = $('#app-content');
+  content.innerHTML = '';
+  const view = renderView(top.view, top.data);
+  view.classList.add('fade-in');
+  content.appendChild(view);
+  content.scrollTop = 0;
+}
+
+function renderView(view, data) {
+  switch (view) {
+    case 'learn-home':     return renderLearnHome();
+    case 'announce-list':  return renderAnnounceList();
+    case 'announce-detail':return renderAnnounceDetail(data);
+    case 'course-detail':  return renderCourseDetail(data);
+    case 'chapter':        return renderChapter(data);
+    case 'material-home':  return renderMaterialHome();
+    case 'material-detail':return renderMaterialDetail(data);
+    case 'exam-home':      return renderExamHome();
+    case 'exam-taking':    return renderExamTaking(data);
+    case 'exam-result':    return renderExamResult(data);
+    case 'qbank-practice': return renderQBankPractice(data);
+    case 'me-home':        return renderMeHome();
+    case 'me-certs':       return renderCerts();
+    case 'me-courses':     return renderMyCourses();
+    default:               return el('<div class="empty-state"><div class="icon">🚧</div>页面建设中</div>');
+  }
+}
+
+/* =============================================================
+   学习中心
+   ============================================================= */
+function renderLearnHome() {
+  const wrap = el('<div class="page active"></div>');
+
+  // 欢迎区
+  const greet = `<div class="welcome-strip">
+    <div class="greet">
+      <h2>你好, ${USER.name}</h2>
+      <p>${USER.position} · ${USER.store}</p>
+    </div>
+    <div class="avatar">${USER.name.slice(-1)}</div>
+  </div>`;
+  wrap.appendChild(el(greet));
+
+  // 学习数据
+  const stats = `<div class="study-stats">
+    <div class="study-stat"><div class="num">${USER.stats.studyHours}</div><div class="label">学习时长(h)</div></div>
+    <div class="study-stat"><div class="num">${USER.stats.coursesDone}</div><div class="label">完成课程</div></div>
+    <div class="study-stat"><div class="num">${USER.stats.examsPassed}</div><div class="label">通过考试</div></div>
+    <div class="study-stat"><div class="num">${USER.stats.certs}</div><div class="label">获得证书</div></div>
+  </div>`;
+  wrap.appendChild(el(stats));
+
+  // 公告 Banner 轮播
+  const coverBgMap = {
+    a1: 'course-cover-1', // 北京车展（深绿）
+    a2: 'course-cover-3', // 销售冠军（金黄渐变）
+    a3: 'course-cover-5', // 新配置上市（蓝）
+    a4: 'course-cover-6'  // 合规培训提醒（暗红）
+  };
+  const typeLabel = (t) => t === 'urgent' ? '紧急公告' : t === 'important' ? '重要公告' : '公告';
+  const slides = ANNOUNCEMENTS.map(a => {
+    const bg = coverBgMap[a.id] || 'course-cover-2';
+    return `<div class="ann-slide ${bg}" data-id="${a.id}">
+      <div class="ann-slide-top">
+        <span class="ann-slide-tag ${a.type}">${typeLabel(a.type)}</span>
+        <span class="ann-slide-date">${a.date}</span>
+      </div>
+      <div>
+        <div class="ann-slide-title">${a.title}</div>
+        <div class="ann-slide-summary">${a.summary}</div>
+      </div>
+      <div class="ann-slide-bottom">
+        <span style="font-size:11px;color:rgba(255,255,255,0.6);">${a.unread ? '● 未读' : '○ 已读'}</span>
+        <span class="ann-slide-cta">查看详情 ›</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  const dots = ANNOUNCEMENTS.map((_, i) =>
+    `<span class="dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></span>`
+  ).join('');
+
+  const carousel = el(`<div class="ann-carousel">
+    <div class="ann-carousel-track" id="ann-track">${slides}</div>
+    <div class="ann-dots" id="ann-dots">${dots}</div>
+  </div>`);
+
+  // 点击 slide 进入详情
+  carousel.querySelectorAll('.ann-slide').forEach(s => {
+    s.addEventListener('click', () => push('announce-detail', '公告详情', s.dataset.id));
+  });
+  wrap.appendChild(carousel);
+
+  // "全部公告" 入口
+  const unreadCount = ANNOUNCEMENTS.filter(a => a.unread).length;
+  const allLink = el(`<div class="ann-all-link">
+    <div>📢 全部公告${unreadCount ? `<span class="new-tag">${unreadCount} 条未读</span>` : ''}</div>
+    <div class="right">查看 ›</div>
+  </div>`);
+  allLink.addEventListener('click', () => push('announce-list', '公告栏'));
+  wrap.appendChild(allLink);
+
+  // 启动自动轮播 & 同步指示点
+  setTimeout(() => {
+    const track = document.getElementById('ann-track');
+    const dotEls = document.querySelectorAll('#ann-dots .dot');
+    if (!track) return;
+
+    const syncDots = () => {
+      const idx = Math.round(track.scrollLeft / track.offsetWidth);
+      dotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+    track.addEventListener('scroll', () => {
+      // 用户手动滑动时同步
+      requestAnimationFrame(syncDots);
+    });
+    dotEls.forEach((d, i) => {
+      d.addEventListener('click', () => {
+        track.scrollTo({ left: i * track.offsetWidth, behavior: 'smooth' });
+      });
+    });
+
+    if (STATE.carouselTimer) clearInterval(STATE.carouselTimer);
+    STATE.carouselTimer = setInterval(() => {
+      if (!document.getElementById('ann-track')) {
+        clearInterval(STATE.carouselTimer);
+        STATE.carouselTimer = null;
+        return;
+      }
+      const cur = Math.round(track.scrollLeft / track.offsetWidth);
+      const next = (cur + 1) % ANNOUNCEMENTS.length;
+      track.scrollTo({ left: next * track.offsetWidth, behavior: 'smooth' });
+    }, 4500);
+  }, 50);
+
+  // 课程分类 Tab —— 只显示未完成课程
+  const reqInc = COURSES_REQUIRED.filter(c => c.progress < 100).length;
+  const posInc = COURSES_POSITION.filter(c => c.progress < 100).length;
+  const elcInc = COURSES_ELECTIVE.filter(c => c.progress < 100).length;
+  const tabs = el(`<div>
+    <div class="section" style="padding-bottom:0;">
+      <div class="section-title">
+        <h3>我的课程<span style="font-size:12px;color:var(--text-muted);font-weight:400;margin-left:8px;">仅显示待完成</span></h3>
+      </div>
+    </div>
+    <div class="pill-tabs" id="course-tabs">
+      <button class="pill-tab active" data-cat="required">必修课 · ${reqInc}</button>
+      <button class="pill-tab" data-cat="position">销售岗 · ${posInc}</button>
+      <button class="pill-tab" data-cat="elective">选修课 · ${elcInc}</button>
+    </div>
+  </div>`);
+  wrap.appendChild(tabs);
+
+  const listWrap = el('<div class="section" id="course-list-wrap" style="padding-top:0;"></div>');
+  wrap.appendChild(listWrap);
+  renderCourseList('required', listWrap);
+
+  tabs.querySelectorAll('.pill-tab').forEach(btn => {
+    btn.onclick = () => {
+      tabs.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCourseList(btn.dataset.cat, listWrap);
+    };
+  });
+
+  return wrap;
+}
+
+function renderCourseList(cat, container) {
+  const map = { required: COURSES_REQUIRED, position: COURSES_POSITION, elective: COURSES_ELECTIVE };
+  const tagMap = { required:'<span class="badge required">必修</span>', position:'<span class="badge position">销售岗</span>', elective:'<span class="badge elective">选修</span>' };
+  container.innerHTML = '';
+  // 只显示未完成课程
+  const list = map[cat].filter(c => c.progress < 100);
+  if (!list.length) {
+    container.appendChild(el(`<div class="empty-state"><div class="icon">🎉</div>恭喜！本分类下没有待完成的课程</div>`));
+    return;
+  }
+  list.forEach(c => {
+    const card = el(`<div class="course-card">
+      <div class="course-cover course-cover-${c.cover}">
+        <div class="course-cover-tag">${tagMap[cat]}</div>
+        <span class="car-shape">🏎</span>
+      </div>
+      <div class="course-info">
+        <div class="course-title">${c.title}</div>
+        <div class="course-meta">
+          <span>⏱ ${c.duration}</span>
+          <span>📚 ${c.chapters} 章</span>
+          <span>👥 ${c.students} 人</span>
+        </div>
+        <div class="progress-bar"><div class="fill" style="width:${c.progress}%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--text-muted);">
+          <span>${c.progress===100?'已完成':c.progress===0?'未开始':`进度 ${c.progress}%`}</span>
+          ${c.progress===100?'<span style="color:var(--success);">✓</span>':''}
+        </div>
+      </div>
+    </div>`);
+    card.onclick = () => push('course-detail', c.title, c);
+    container.appendChild(card);
+  });
+}
+
+/* -------- 公告列表 -------- */
+function renderAnnounceList() {
+  const wrap = el('<div class="page active"></div>');
+  ANNOUNCEMENTS.forEach(a => {
+    const it = el(`<div class="list-item">
+      <div class="item-icon" style="background:${a.type==='urgent'?'rgba(255,82,82,0.15)':a.type==='important'?'rgba(255,214,0,0.12)':'rgba(255,255,255,0.04)'};color:${a.type==='urgent'?'var(--danger)':a.type==='important'?'var(--lotus-yellow)':'var(--text-secondary)'};">${a.type==='urgent'?'!':a.type==='important'?'★':'·'}</div>
+      <div class="item-content">
+        <div class="item-title">${a.unread?'<span class="unread-dot"></span>':''}${a.title}</div>
+        <div class="item-meta">
+          <span class="badge ${a.type}">${a.type==='urgent'?'紧急':a.type==='important'?'重要':'普通'}</span>
+          <span>${a.date}</span>
+        </div>
+      </div>
+      <div class="item-arrow">›</div>
+    </div>`);
+    it.onclick = () => push('announce-detail', '公告详情', a.id);
+    wrap.appendChild(it);
+  });
+  return wrap;
+}
+
+/* -------- 公告详情 -------- */
+function renderAnnounceDetail(id) {
+  const a = ANNOUNCEMENTS.find(x => x.id === id);
+  return el(`<div class="page active article-content">
+    <h1>${a.title}</h1>
+    <div class="article-meta">
+      <span class="badge ${a.type}">${a.type==='urgent'?'紧急':a.type==='important'?'重要':'普通'}</span>
+      <span>${a.date}</span>
+      <span>市场部</span>
+    </div>
+    ${a.content}
+  </div>`);
+}
+
+/* -------- 课程详情 -------- */
+function renderCourseDetail(c) {
+  const chapters = CHAPTER_TEMPLATES[c.id] || [
+    { idx:1, title:`${c.title} · 第 1 节`, type:'video', duration:'10:00', completed: c.progress >= 25 },
+    { idx:2, title:`${c.title} · 第 2 节`, type:'video', duration:'12:30', completed: c.progress >= 50 },
+    { idx:3, title:`${c.title} · 第 3 节`, type:'document', duration:'PDF · 5 分钟', completed: c.progress >= 75 },
+    { idx:4, title:`${c.title} · 第 4 节`, type:'article', duration:'6 分钟阅读', completed: c.progress >= 100 }
+  ];
+
+  const wrap = el(`<div class="page active">
+    <div class="course-hero course-cover-${c.cover}">
+      <span class="car-shape" style="font-size:120px;opacity:0.15;position:absolute;right:10px;bottom:0;">🏎</span>
+      <div class="course-hero-content">
+        <h1>${c.title}</h1>
+        <div class="meta">
+          <span>⏱ ${c.duration}</span>
+          <span>📚 ${c.chapters} 章</span>
+          <span>👥 ${c.students} 人在学</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-detail-body">
+      <div class="course-desc">${c.intro}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:15px;font-weight:600;">课程章节</h3>
+        <span style="font-size:12px;color:var(--text-muted);">进度 ${c.progress}%</span>
+      </div>
+      <div class="chapter-list" id="ch-list"></div>
+    </div>
+  </div>`);
+
+  const list = wrap.querySelector('#ch-list');
+  chapters.forEach((ch, i) => {
+    const item = el(`<div class="chapter-item ${ch.completed?'completed':''}">
+      <div class="chapter-idx">${ch.completed?'✓':ch.idx}</div>
+      <div class="chapter-info">
+        <div class="title">${ch.title}</div>
+        <div class="meta">
+          <span>${ch.type==='video'?'▶ 视频':ch.type==='document'?'📄 文档':ch.type==='article'?'📃 图文':'📝 测验'}</span>
+          <span>${ch.duration}</span>
+        </div>
+      </div>
+      <div class="chapter-play">▶</div>
+    </div>`);
+    item.onclick = () => push('chapter', ch.title, { course: c, chapter: ch });
+    list.appendChild(item);
+  });
+  return wrap;
+}
+
+/* -------- 章节播放页 -------- */
+function renderChapter(data) {
+  const { course, chapter } = data;
+
+  if (chapter.type === 'video') {
+    return el(`<div class="page active">
+      <div class="video-player">
+        <video controls poster="data:image/svg+xml;utf8,${encodeURIComponent(
+          '<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 800 450\'><defs><linearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0\' stop-color=\'#1A3D2E\'/><stop offset=\'1\' stop-color=\'#0A0F0C\'/></linearGradient></defs><rect width=\'800\' height=\'450\' fill=\'url(#g)\'/><text x=\'400\' y=\'215\' font-family=\'sans-serif\' font-size=\'64\' font-weight=\'900\' fill=\'#FFD600\' text-anchor=\'middle\'>LOTUS</text><text x=\'400\' y=\'250\' font-family=\'sans-serif\' font-size=\'14\' fill=\'#B8BFBC\' text-anchor=\'middle\' letter-spacing=\'6\'>FOR THE DRIVERS</text></svg>'
+        )}">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          您的浏览器不支持视频播放
+        </video>
+      </div>
+      <div class="video-info">
+        <h1>${chapter.title}</h1>
+        <div class="meta">
+          <span>⏱ ${chapter.duration}</span>
+          <span>📂 ${course.title}</span>
+        </div>
+      </div>
+      <div class="video-actions">
+        <button>📝 笔记</button>
+        <button>⭐ 收藏</button>
+        <button>📤 分享</button>
+        <button class="primary" onclick="goBack()">✓ 标记完成</button>
+      </div>
+      <div style="padding:20px;color:var(--text-secondary);font-size:13px;line-height:1.7;">
+        <h3 style="color:var(--text-primary);font-size:15px;margin-bottom:10px;">本节要点</h3>
+        <p>· 理解本节内容在整门课程中的位置和重要性</p>
+        <p>· 掌握核心知识点，能在客户场景中讲解</p>
+        <p>· 完成本节后请进入下一章继续学习</p>
+        <p style="margin-top:14px;padding:10px;background:var(--lotus-card);border-radius:8px;border:1px solid var(--lotus-line);color:var(--text-muted);font-size:12px;">演示视频源为公开测试片源（Big Buck Bunny），实际部署时会替换为 Lotus 官方培训视频。</p>
+      </div>
+    </div>`);
+  }
+
+  if (chapter.type === 'document') {
+    return el(`<div class="page active">
+      <div style="padding:40px 20px;text-align:center;">
+        <div style="font-size:64px;margin-bottom:14px;">📄</div>
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">${chapter.title}</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px;">${chapter.duration}</p>
+        <button class="exam-btn" style="padding:12px 32px;">在线预览</button>
+        <button class="exam-btn secondary" style="padding:12px 32px;margin-left:8px;">下载文档</button>
+      </div>
+      <div style="padding:0 20px;">
+        <div style="background:var(--lotus-card);border-radius:10px;padding:14px;border:1px solid var(--lotus-line);">
+          <h3 style="font-size:14px;margin-bottom:8px;">文档摘要</h3>
+          <p style="color:var(--text-secondary);font-size:13px;line-height:1.7;">本文档详细介绍了 Lotus 系列车型的核心技术参数与对比信息，包括动力总成、底盘调校、内饰配置等多个维度。建议结合视频内容一起学习。</p>
+        </div>
+      </div>
+    </div>`);
+  }
+
+  if (chapter.type === 'article') {
+    return el(`<div class="page active article-content">
+      <h1>${chapter.title}</h1>
+      <div class="article-meta">
+        <span>${course.title}</span>
+        <span>${chapter.duration}</span>
+      </div>
+      <p>"Simplify, then add lightness." —— 这句被 Lotus 设计师奉为圭臬的话，出自 Colin Chapman 之口。</p>
+      <p>1948 年，年仅 20 岁的 Chapman 在伦敦北部的一间车库里组装出了第一辆 Lotus Mark I —— 一辆基于 Austin 7 改装的赛车。从那一刻起，<strong>"轻"</strong>就成为了 Lotus 的灵魂。</p>
+      <p>在赛车的世界里，"轻"不是一个褒义词的修饰，而是一种工程哲学：每减少 1 公斤重量，加速、刹车、过弯都会因此变得更好。Chapman 拒绝用蛮力堆砌马力，他选择用更聪明的方式让车跑得更快。</p>
+      <p>1962 年的 Lotus 25 是第一辆采用单体壳车身的 F1 赛车。这个看似简单的改变，让车重大幅下降，刚性大幅提升，从此奠定了现代 F1 的设计基础。</p>
+      <p><strong>这种"做减法"的勇气，今天依然延续在 Emira、Eletre、Emeya 身上：</strong></p>
+      <ul>
+        <li>Emira 是同级别中最轻的中置发动机跑车之一</li>
+        <li>Eletre 虽是 SUV，但用碳纤维与铝合金最大限度压缩了纯电的体重负担</li>
+        <li>Emeya 在四门轿跑里依然坚持 Lotus 式的操控基因</li>
+      </ul>
+      <p>当我们向客户介绍一辆 Lotus 时，不是在卖配置表上的数字，而是在传达一种 76 年未变的态度：<strong>真正的速度，来自克制。</strong></p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--lotus-line);text-align:center;">
+        <button class="exam-btn" onclick="goBack()">标记已读 ✓</button>
+      </div>
+    </div>`);
+  }
+
+  // quiz
+  return el(`<div class="page active" style="padding:40px 20px;text-align:center;">
+    <div style="font-size:64px;margin-bottom:14px;">📝</div>
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">${chapter.title}</h2>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px;">${chapter.duration} · 满分 100 分</p>
+    <button class="exam-btn" style="padding:12px 32px;" onclick="startExam('chapter-quiz')">开始答题</button>
+  </div>`);
+}
+
+/* =============================================================
+   素材中心
+   ============================================================= */
+function renderMaterialHome() {
+  const wrap = el('<div class="page active"></div>');
+
+  const search = el(`<div class="search-bar">
+    🔍 <input placeholder="搜索资料名称、关键词" />
+  </div>`);
+  wrap.appendChild(search);
+
+  // 分类 pill
+  const tabs = el('<div class="pill-tabs"></div>');
+  MATERIAL_CATS.forEach((c, i) => {
+    const t = el(`<button class="pill-tab ${i===0?'active':''}" data-cat="${c.id}">${c.label}</button>`);
+    t.onclick = () => {
+      tabs.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      t.classList.add('active');
+      renderMaterialList(c.id, listWrap, search.querySelector('input').value);
+    };
+    tabs.appendChild(t);
+  });
+  wrap.appendChild(tabs);
+
+  const listWrap = el('<div></div>');
+  wrap.appendChild(listWrap);
+  renderMaterialList('all', listWrap, '');
+
+  search.querySelector('input').addEventListener('input', e => {
+    const activeCat = tabs.querySelector('.pill-tab.active').dataset.cat;
+    renderMaterialList(activeCat, listWrap, e.target.value);
+  });
+
+  return wrap;
+}
+
+function renderMaterialList(cat, container, keyword) {
+  container.innerHTML = '';
+  let items = cat === 'all' ? MATERIALS : MATERIALS.filter(m => m.cat === cat);
+  if (keyword) {
+    items = items.filter(m => m.title.includes(keyword));
+  }
+  if (!items.length) {
+    container.appendChild(el('<div class="empty-state"><div class="icon">📂</div>暂无相关资料</div>'));
+    return;
+  }
+  items.forEach(m => {
+    const it = el(`<div class="list-item">
+      <div class="item-icon file-icon ${m.type}">${m.type.toUpperCase()}</div>
+      <div class="item-content">
+        <div class="item-title">${m.title}</div>
+        <div class="item-meta">
+          <span>${m.size}</span>
+          <span>${m.date}</span>
+          <span>↓ ${m.downloads}</span>
+        </div>
+      </div>
+      <div class="item-arrow">›</div>
+    </div>`);
+    it.onclick = () => push('material-detail', m.title, m);
+    container.appendChild(it);
+  });
+}
+
+function renderMaterialDetail(m) {
+  return el(`<div class="page active">
+    <div style="padding:32px 20px;text-align:center;background:linear-gradient(180deg,var(--lotus-green),transparent);">
+      <div style="width:72px;height:72px;border-radius:14px;background:var(--lotus-card-hi);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--lotus-yellow);font-weight:800;font-size:18px;">${m.type.toUpperCase()}</div>
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.4;">${m.title}</h2>
+      <p style="color:var(--text-muted);font-size:12px;">${m.size} · 上传于 ${m.date}</p>
+    </div>
+    <div style="padding:20px;">
+      <div style="display:flex;gap:10px;margin-bottom:20px;">
+        <button class="exam-btn" style="flex:1;padding:12px;">👁 在线预览</button>
+        <button class="exam-btn secondary" style="flex:1;padding:12px;">↓ 下载文件</button>
+      </div>
+      <div style="background:var(--lotus-card);border-radius:10px;padding:14px;border:1px solid var(--lotus-line);">
+        <h3 style="font-size:14px;margin-bottom:8px;">资料简介</h3>
+        <p style="color:var(--text-secondary);font-size:13px;line-height:1.7;">本资料为 Lotus 官方培训材料，包含完整的产品信息、技术参数与销售要点，可用于客户讲解、内部培训、提案准备等多种场景。</p>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--lotus-line);display:flex;justify-content:space-between;color:var(--text-muted);font-size:12px;">
+          <span>下载次数 · ${m.downloads}</span>
+          <span>⭐ 收藏</span>
+        </div>
+      </div>
+    </div>
+  </div>`);
+}
+
+/* =============================================================
+   考试中心
+   ============================================================= */
+function renderExamHome() {
+  const wrap = el('<div class="page active"></div>');
+
+  const tabs = el(`<div class="pill-tabs" style="padding-top:16px;">
+    <button class="pill-tab active" data-st="pending">待考 · ${EXAMS_PENDING.length}</button>
+    <button class="pill-tab" data-st="done">已考 · ${EXAMS_COMPLETED.length}</button>
+    <button class="pill-tab" data-st="bank">题库练习</button>
+  </div>`);
+  wrap.appendChild(tabs);
+
+  const list = el('<div></div>');
+  wrap.appendChild(list);
+
+  function renderTab(st) {
+    list.innerHTML = '';
+    if (st === 'pending') {
+      EXAMS_PENDING.forEach(e => {
+        const c = el(`<div class="exam-card">
+          <div class="head">
+            <div class="title">${e.title}</div>
+            <span class="badge position">${e.type}</span>
+          </div>
+          <div class="info">
+            <span>📝 ${e.questions} 题</span>
+            <span>⏱ ${e.duration} 分钟</span>
+            <span>📅 截止 ${e.deadline}</span>
+          </div>
+          <div class="actions">
+            <button class="exam-btn" style="flex:1;">开始考试</button>
+          </div>
+        </div>`);
+        c.querySelector('.exam-btn').onclick = () => startExam(e.id, e);
+        list.appendChild(c);
+      });
+    } else if (st === 'done') {
+      EXAMS_COMPLETED.forEach(e => {
+        const c = el(`<div class="exam-card">
+          <div class="head">
+            <div class="title">${e.title}</div>
+            <span class="score-badge ${e.pass?'pass':'fail'}">${e.score} 分</span>
+          </div>
+          <div class="info">
+            <span>📅 ${e.date}</span>
+            <span>${e.pass?'✓ 已通过':'✗ 未通过'}</span>
+            ${e.hasCert?'<span style="color:var(--lotus-yellow);">🏆 已发证书</span>':''}
+          </div>
+          <div class="actions">
+            <button class="exam-btn secondary" style="flex:1;">查看试卷</button>
+            ${e.hasCert?'<button class="exam-btn" style="flex:1;">查看证书</button>':''}
+          </div>
+        </div>`);
+        list.appendChild(c);
+      });
+    } else {
+      // 题库
+      QUESTION_BANK_CATS.forEach(q => {
+        const c = el(`<div class="exam-card">
+          <div class="head">
+            <div class="title">${q.label}</div>
+            <span style="color:var(--lotus-yellow);font-size:13px;font-weight:600;">${q.done}/${q.total}</span>
+          </div>
+          <div class="progress-bar" style="margin-bottom:12px;"><div class="fill" style="width:${q.done/q.total*100}%"></div></div>
+          <div class="actions">
+            <button class="exam-btn" style="flex:1;">开始练习</button>
+          </div>
+        </div>`);
+        c.querySelector('.exam-btn').onclick = () => startExam('qbank', { title: q.label, type:'题库练习' });
+        list.appendChild(c);
+      });
+    }
+  }
+  renderTab('pending');
+
+  tabs.querySelectorAll('.pill-tab').forEach(b => {
+    b.onclick = () => {
+      tabs.querySelectorAll('.pill-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderTab(b.dataset.st);
+    };
+  });
+
+  return wrap;
+}
+
+function startExam(id, examInfo) {
+  STATE.examQ = 0;
+  STATE.examAnswers = {};
+  STATE.examStartTime = Date.now();
+  push('exam-taking', examInfo?examInfo.title:'考试', { examInfo: examInfo || { title:'章节测验', duration: 10 } });
+}
+
+function renderExamTaking(data) {
+  const wrap = el('<div class="page active exam-taking"></div>');
+  const examInfo = data.examInfo;
+  const totalSec = (examInfo.duration || 10) * 60;
+
+  const bar = el(`<div class="exam-timer-bar">
+    <div class="timer" id="timer">${formatTime(totalSec)}</div>
+    <div class="progress"><span id="q-idx">${STATE.examQ + 1}</span>/${SAMPLE_QUESTIONS.length} 题</div>
+  </div>`);
+  wrap.appendChild(bar);
+
+  const qArea = el('<div class="question-area" id="q-area"></div>');
+  wrap.appendChild(qArea);
+
+  const nav = el(`<div class="q-nav">
+    <button id="prev-btn">上一题</button>
+    <button class="primary" id="next-btn">下一题</button>
+  </div>`);
+  wrap.appendChild(nav);
+
+  function renderQ() {
+    const q = SAMPLE_QUESTIONS[STATE.examQ];
+    qArea.innerHTML = '';
+    qArea.appendChild(el(`<div class="q-type">${q.type}</div>`));
+    qArea.appendChild(el(`<div class="q-text">${STATE.examQ + 1}. ${q.text}</div>`));
+    const opts = el('<div class="q-options"></div>');
+    q.options.forEach((opt, i) => {
+      const isMulti = Array.isArray(q.answer);
+      const selected = isMulti ?
+        (STATE.examAnswers[STATE.examQ] || []).includes(i) :
+        STATE.examAnswers[STATE.examQ] === i;
+      const o = el(`<div class="q-option ${selected?'selected':''}">
+        <div class="marker">${String.fromCharCode(65 + i)}</div>
+        <div class="text">${opt}</div>
+      </div>`);
+      o.onclick = () => {
+        if (isMulti) {
+          const cur = STATE.examAnswers[STATE.examQ] || [];
+          if (cur.includes(i)) {
+            STATE.examAnswers[STATE.examQ] = cur.filter(x => x !== i);
+          } else {
+            STATE.examAnswers[STATE.examQ] = [...cur, i].sort();
+          }
+        } else {
+          STATE.examAnswers[STATE.examQ] = i;
+        }
+        renderQ();
+      };
+      opts.appendChild(o);
+    });
+    qArea.appendChild(opts);
+
+    bar.querySelector('#q-idx').textContent = STATE.examQ + 1;
+    nav.querySelector('#prev-btn').disabled = STATE.examQ === 0;
+    nav.querySelector('#next-btn').textContent = STATE.examQ === SAMPLE_QUESTIONS.length - 1 ? '提交试卷' : '下一题';
+  }
+
+  nav.querySelector('#prev-btn').onclick = () => {
+    if (STATE.examQ > 0) { STATE.examQ--; renderQ(); }
+  };
+  nav.querySelector('#next-btn').onclick = () => {
+    if (STATE.examQ < SAMPLE_QUESTIONS.length - 1) {
+      STATE.examQ++;
+      renderQ();
+    } else {
+      // 提交
+      submitExam(examInfo);
+    }
+  };
+
+  renderQ();
+
+  // 倒计时
+  if (STATE.examTimer) clearInterval(STATE.examTimer);
+  STATE.examTimer = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - STATE.examStartTime) / 1000);
+    const left = totalSec - elapsed;
+    if (left <= 0) {
+      clearInterval(STATE.examTimer);
+      submitExam(examInfo);
+      return;
+    }
+    const t = bar.querySelector('#timer');
+    if (t) t.textContent = formatTime(left);
+  }, 1000);
+
+  return wrap;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function submitExam(examInfo) {
+  // 计分
+  let correct = 0;
+  SAMPLE_QUESTIONS.forEach((q, i) => {
+    const ans = STATE.examAnswers[i];
+    if (Array.isArray(q.answer)) {
+      if (Array.isArray(ans) && ans.length === q.answer.length && ans.every(x => q.answer.includes(x))) {
+        correct++;
+      }
+    } else {
+      if (ans === q.answer) correct++;
+    }
+  });
+  const score = Math.round(correct / SAMPLE_QUESTIONS.length * 100);
+  if (STATE.examTimer) { clearInterval(STATE.examTimer); STATE.examTimer = null; }
+  // 替换栈顶
+  STATE.stack.pop();
+  push('exam-result', '考试结果', { score, examInfo, correct, total: SAMPLE_QUESTIONS.length });
+}
+
+function renderExamResult(data) {
+  const { score, examInfo, correct, total } = data;
+  const pass = score >= 60;
+  const wrap = el(`<div class="page active">
+    <div class="result-hero">
+      <div class="result-circle" style="--score-pct:${score}%;">
+        <div class="score">${score}</div>
+        <div class="label">分</div>
+      </div>
+      <div class="result-status ${pass?'pass':'fail'}">${pass?'🎉 恭喜通过':'未通过 · 加油'}</div>
+      <div class="result-detail">${correct}/${total} 题正确 · ${examInfo.title}</div>
+    </div>
+    <div style="padding:0 20px;">
+      <div style="background:var(--lotus-card);border-radius:12px;padding:16px;border:1px solid var(--lotus-line);margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">交卷时间</span>
+          <span style="font-size:13px;">${new Date().toLocaleString('zh-CN')}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">用时</span>
+          <span style="font-size:13px;">${Math.floor((Date.now()-STATE.examStartTime)/60000)} 分 ${Math.floor(((Date.now()-STATE.examStartTime)/1000)%60)} 秒</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:var(--text-muted);font-size:13px;">通过线</span>
+          <span style="font-size:13px;">60 分</span>
+        </div>
+      </div>
+      ${pass?`<div class="cert-card" onclick="alert('原型演示：实际部署时这里会生成可下载的 PDF/PNG 证书')">
+        <div class="cert-label">CERTIFICATE OF COMPLETION</div>
+        <div class="cert-title">${examInfo.title}</div>
+        <div class="cert-meta">
+          <span>颁发给：${USER.name}（${USER.empId}）</span>
+          <span>颁发日期：${new Date().toLocaleDateString('zh-CN')}</span>
+          <span>证书编号：LT-2026-${Math.floor(Math.random()*9000+1000)}</span>
+        </div>
+      </div>`:''}
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button class="exam-btn secondary" style="flex:1;padding:12px;" onclick="goBack()">返回</button>
+        <button class="exam-btn" style="flex:1;padding:12px;">查看答案解析</button>
+      </div>
+    </div>
+  </div>`);
+  return wrap;
+}
+
+/* =============================================================
+   "我的" 页
+   ============================================================= */
+function renderMeHome() {
+  const wrap = el(`<div class="page active">
+    <div class="profile-header">
+      <div class="profile-avatar">${USER.name.slice(-1)}</div>
+      <div class="profile-info">
+        <h2>${USER.name}</h2>
+        <p>${USER.position} · ${USER.store}</p>
+        <div class="empid">工号 ${USER.empId} · 入职 ${USER.joinDate}</div>
+      </div>
+    </div>
+
+    <div class="study-stats" style="margin:0 20px;">
+      <div class="study-stat"><div class="num">${USER.stats.studyHours}</div><div class="label">学习时长(h)</div></div>
+      <div class="study-stat"><div class="num">${USER.stats.coursesDone}</div><div class="label">完成课程</div></div>
+      <div class="study-stat"><div class="num">${USER.stats.examsPassed}</div><div class="label">通过考试</div></div>
+      <div class="study-stat"><div class="num">${USER.stats.certs}</div><div class="label">获得证书</div></div>
+    </div>
+
+    <div class="menu-group" id="menu-1">
+      <div class="menu-item" data-go="me-courses"><div class="m-icon">📚</div><div class="m-label">我的课程</div><div class="m-value">${USER.stats.coursesDone} 门</div><div class="m-arrow">›</div></div>
+      <div class="menu-item" data-go="me-certs"><div class="m-icon">🏆</div><div class="m-label">我的证书</div><div class="m-value">${USER.stats.certs} 张</div><div class="m-arrow">›</div></div>
+      <div class="menu-item"><div class="m-icon">⭐</div><div class="m-label">我的收藏</div><div class="m-value">12 项</div><div class="m-arrow">›</div></div>
+      <div class="menu-item"><div class="m-icon">📝</div><div class="m-label">错题本</div><div class="m-value">8 题</div><div class="m-arrow">›</div></div>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-item"><div class="m-icon">🔔</div><div class="m-label">消息通知</div><div class="m-arrow">›</div></div>
+      <div class="menu-item"><div class="m-icon">⚙</div><div class="m-label">账户设置</div><div class="m-arrow">›</div></div>
+      <div class="menu-item"><div class="m-icon">❓</div><div class="m-label">帮助与反馈</div><div class="m-arrow">›</div></div>
+      <div class="menu-item"><div class="m-icon">ℹ</div><div class="m-label">关于 Lotus Academy</div><div class="m-value">v1.0.0</div><div class="m-arrow">›</div></div>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-item" id="logout-btn" style="justify-content:center;"><div class="m-label" style="color:var(--danger);flex:0;">退出登录</div></div>
+    </div>
+  </div>`);
+
+  wrap.querySelectorAll('[data-go]').forEach(b => {
+    b.onclick = () => {
+      const go = b.dataset.go;
+      const titles = { 'me-courses':'我的课程', 'me-certs':'我的证书' };
+      push(go, titles[go]);
+    };
+  });
+  wrap.querySelector('#logout-btn').onclick = () => {
+    if (confirm('确认退出登录？')) {
+      $('#screen-app').classList.remove('active');
+      $('#screen-login').classList.add('active');
+      STATE.currentTab = 'learn';
+      STATE.stack = [{ view: 'learn-home', title: '学习中心', tab: 'learn' }];
+    }
+  };
+
+  return wrap;
+}
+
+function renderCerts() {
+  const wrap = el('<div class="page active" style="padding-top:8px;"></div>');
+  EXAMS_COMPLETED.filter(e => e.hasCert).forEach(e => {
+    const c = el(`<div class="cert-card">
+      <div class="cert-label">CERTIFICATE OF COMPLETION</div>
+      <div class="cert-title">${e.title}</div>
+      <div class="cert-meta">
+        <span>颁发给：${USER.name}（${USER.empId}）</span>
+        <span>成绩：${e.score} 分</span>
+        <span>颁发日期：${e.date}</span>
+        <span>证书编号：LT-2026-${e.id.replace('e','000')}</span>
+      </div>
+    </div>`);
+    wrap.appendChild(c);
+  });
+  return wrap;
+}
+
+function renderMyCourses() {
+  const wrap = el('<div class="page active section" style="padding-top:16px;"></div>');
+  const all = [...COURSES_REQUIRED, ...COURSES_POSITION, ...COURSES_ELECTIVE];
+  all.forEach(c => {
+    const card = el(`<div class="course-card">
+      <div class="course-cover course-cover-${c.cover}" style="height:100px;">
+        <span class="car-shape">🏎</span>
+      </div>
+      <div class="course-info">
+        <div class="course-title">${c.title}</div>
+        <div class="course-meta">
+          <span>⏱ ${c.duration}</span>
+          <span>📚 ${c.chapters} 章</span>
+        </div>
+        <div class="progress-bar"><div class="fill" style="width:${c.progress}%"></div></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">${c.progress===100?'已完成':c.progress===0?'未开始':`进度 ${c.progress}%`}</div>
+      </div>
+    </div>`);
+    card.onclick = () => push('course-detail', c.title, c);
+    wrap.appendChild(card);
+  });
+  return wrap;
+}
+
+/* =============================================================
+   初始化
+   ============================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  // 登录页已默认显示，无需操作
+});
+</script>
+</body>
+</html>
